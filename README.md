@@ -13,21 +13,12 @@ On its own:
 
 ## Why it exists
 
-The free alternatives in this space have the same defect, reported by
-their own users: generated code that doesn't compile or a test that
-"passes" without asserting anything real. From those plugins' own
-JetBrains Marketplace reviews:
+Generated test code is only useful if it compiles and doesn't pretend to
+test something it doesn't: a skeleton that breaks the build costs more
+than writing it by hand.
 
-- Squaretest: *"I installed this app in a hope it will allow us to get
-  our Unit test up to date but after generating a allot of useless,
-  non working tests I have very little hope that this tool is of any
-  use."*
-- TestMe: *"No tests generated. Tests generated didn't pass at all..."*
-- JUnitGenerator V2.0: abandoned since 2009–2010, incompatibility and
-  encoding bugs never fixed.
-
-None of the free competitors verify the code they generate before
-writing it to disk. This plugin does — every generated skeleton is
+This plugin verifies the code it generates before writing it to disk:
+every generated skeleton is
 parsed into an in-memory copy and checked for syntax errors *before*
 it's ever offered as something to write (a syntax error writes
 nothing). That check is syntax only, so the generator itself only emits
@@ -81,10 +72,7 @@ isn't on the classpath, and the file wasn't opened.)
 
 Everything above — skeleton generation, framework detection, in-memory
 validation, assertion inference, mock field generation — is fully free,
-no paywall. This plugin has no confirmed paid competitor with real
-complaints in this niche (the free alternatives audited above are all
-free); it was built as a deliberate bet rather than the usual
-evidence-anchored pick. No monetization plan exists yet — that decision waits for
+no paywall. No monetization plan exists yet — that decision waits for
 real usage signal, same discipline already applied to Refactor
 Simulator.
 
